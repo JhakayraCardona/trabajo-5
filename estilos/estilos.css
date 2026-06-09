@@ -1,0 +1,321 @@
+/* ================================================
+   Rutas Turísticas - Estilos principales
+   Siguiendo el mismo patrón del proyecto base
+   ================================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* ---- ENCABEZADO ---- */
+.encabezado {
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin: 20px 20px 0 20px;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+}
+
+.encabezado h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: #4fc3f7;
+}
+
+/* ---- LAYOUT PRINCIPAL ---- */
+.contenedor-principal {
+    display: flex;
+    gap: 20px;
+    margin: 20px;
+    align-items: flex-start;
+}
+
+/* ---- PANEL CIUDADES (izquierda) ---- */
+.panel-ciudades {
+    width: 260px;
+    min-width: 220px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.lista-ciudades {
+    list-style: none;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.lista-ciudades li {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lista-ciudades li:hover {
+    background-color: #e3f2fd;
+}
+
+.ciudad-activa {
+    background-color: #1565c0 !important;
+    color: white !important;
+}
+
+.ciudad-activa .ciudad-pais {
+    color: #bbdefb !important;
+}
+
+.ciudad-nombre {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.ciudad-pais {
+    display: block;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+/* ---- PANEL DERECHO ---- */
+.panel-derecho {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.panel-bienvenida {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    color: #ccc;
+    font-size: 1.1rem;
+    backdrop-filter: blur(4px);
+}
+
+/* ---- SECCIONES (rutas / paradas) ---- */
+.panel-seccion {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* ---- TÍTULOS DE PANEL ---- */
+.panel-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    background-color: #37474f;
+    color: white;
+}
+
+.panel-titulo.azul {
+    background-color: #1565c0;
+}
+
+.panel-titulo.verde {
+    background-color: #2e7d32;
+}
+
+/* ---- FORMULARIO ---- */
+.formulario {
+    padding: 12px 16px;
+    background-color: #f9f9f9;
+    border-bottom: 2px solid #e0e0e0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.input-campo {
+    padding: 7px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+    flex: 1;
+    min-width: 130px;
+}
+
+.input-campo:focus {
+    border-color: #1565c0;
+}
+
+textarea.input-campo {
+    resize: vertical;
+    min-height: 50px;
+}
+
+.formulario-botones {
+    display: flex;
+    gap: 6px;
+}
+
+/* ---- TABLAS ---- */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.tabla thead tr {
+    background-color: #eceff1;
+    color: #455a64;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+}
+
+.tabla th,
+.tabla td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+.tabla tbody tr:hover {
+    background-color: #e3f2fd;
+    cursor: pointer;
+}
+
+.tabla tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.fila-activa {
+    background-color: #bbdefb !important;
+    font-weight: 600;
+}
+
+/* ---- BADGE TIPO ---- */
+.badge-tipo {
+    background-color: #0288d1;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* ---- BOTONES ---- */
+.btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.btn-agregar {
+    background-color: #43a047;
+    color: white;
+    font-size: 0.85rem;
+    padding: 7px 14px;
+}
+
+.btn-guardar {
+    background-color: #1e88e5;
+    color: white;
+}
+
+.btn-cancelar {
+    background-color: #757575;
+    color: white;
+}
+
+.btn-editar {
+    background-color: #fb8c00;
+    color: white;
+    margin-right: 4px;
+}
+
+.btn-eliminar {
+    background-color: #e53935;
+    color: white;
+}
+
+/* ---- MAPA ---- */
+.mapa-titulo {
+    padding: 10px 16px;
+    background-color: #263238;
+    color: #cfd8dc;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#mapa {
+    height: 380px;
+    width: 100%;
+}
+
+/* ---- MENSAJES ---- */
+.sin-datos {
+    padding: 16px;
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.notificacion {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.notificacion.exito {
+    background-color: #43a047;
+    color: white;
+}
+
+.notificacion.error {
+    background-color: #e53935;
+    color: white;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- SCROLLBAR ---- */
+.lista-ciudades::-webkit-scrollbar { width: 6px; }
+.lista-ciudades::-webkit-scrollbar-track { background: #f1f1f1; }
+.lista-ciudades::-webkit-scrollbar-thumb { background: #bbb; border-radius: 3px; }

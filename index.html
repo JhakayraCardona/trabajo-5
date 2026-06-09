@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html ng-app="RutasTuristicas">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rutas Turísticas</title>
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- Leaflet (mapa interactivo) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Estilos propios -->
+    <link href="estilos/estilos.css" type="text/css" rel="stylesheet">
+
+    <!-- Modelos -->
+    <script src="js/modelos/ciudad.js"></script>
+    <script src="js/modelos/ruta.js"></script>
+    <script src="js/modelos/parada.js"></script>
+
+    <!-- Servicios -->
+    <script src="js/servicios/ciudad.servicio.js"></script>
+    <script src="js/servicios/ruta.servicio.js"></script>
+    <script src="js/servicios/parada.servicio.js"></script>
+
+    <!-- Controladores -->
+    <script src="js/controladores/ciudad.controlador.js"></script>
+    <script src="js/controladores/ruta.controlador.js"></script>
+    <script src="js/controladores/parada.controlador.js"></script>
+
+    <!-- Módulo principal -->
+    <script src="js/app.js"></script>
+</head>
+
+<body ng-controller="AppControlador">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado">
+        <h1>Rutas Turísticas</h1>
+    </div>
+
+    <div class="contenedor-principal">
+
+        <!-- ===== COLUMNA IZQUIERDA: CIUDADES ===== -->
+        <div class="panel-ciudades">
+            <div class="panel-titulo">
+                <span>&#128266; 1. Seleccione Ciudad</span>
+            </div>
+            <ul class="lista-ciudades">
+                <li ng-repeat="ciudad in ciudades"
+                    ng-class="{ 'ciudad-activa': ciudadSeleccionada && ciudad.id === ciudadSeleccionada.id }"
+                    ng-click="seleccionarCiudad(ciudad)">
+                    <span class="ciudad-nombre">{{ ciudad.nombre }}</span>
+                    <span class="ciudad-pais">{{ ciudad.nombrePais }}</span>
+                </li>
+            </ul>
+            <div class="sin-datos" ng-show="ciudades.length === 0">
+                Cargando ciudades...
+            </div>
+        </div>
+
+        <!-- ===== COLUMNA DERECHA: RUTAS + PARADAS ===== -->
+        <div class="panel-derecho" ng-show="ciudadSeleccionada">
+
+            <!-- ----- SECCIÓN RUTAS ----- -->
+            <div class="panel-seccion">
+                <div class="panel-titulo azul">
+                    <span>&#128663; Rutas en: {{ ciudadSeleccionada.nombre }}</span>
+                    <button class="btn btn-agregar" ng-click="mostrarFormRuta()">+ Agregar Ruta</button>
+                </div>
+
+                <!-- Formulario agregar / editar ruta -->
+                <div class="formulario" ng-show="formRutaVisible">
+                    <input class="input-campo" type="text"      ng-model="formRuta.nombre"      placeholder="Nombre de la ruta" />
+                    <input class="input-campo" type="number"    ng-model="formRuta.idTipo"       placeholder="ID Tipo" />
+                    <textarea class="input-campo" rows="2"      ng-model="formRuta.descripcion"  placeholder="Descripción (opcional)"></textarea>
+                    <div class="formulario-botones">
+                        <button class="btn btn-guardar" ng-click="guardarRuta()">Guardar</button>
+                        <button class="btn btn-cancelar" ng-click="cancelarFormRuta()">✕</button>
+                    </div>
+                </div>
+
+                <!-- Tabla de rutas -->
+                <table class="tabla" ng-show="rutas.length > 0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre de la Ruta</th>
+                            <th>Tipo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="ruta in rutas"
+                            ng-class="{ 'fila-activa': rutaSeleccionada && ruta.id === rutaSeleccionada.id }"
+                            ng-click="seleccionarRuta(ruta)">
+                            <td>{{ ruta.id }}</td>
+                            <td>{{ ruta.nombre }}</td>
+                            <td><span class="badge-tipo">{{ ruta.nombreTipo || ('Tipo ' + ruta.idTipo) }}</span></td>
+                            <td ng-click="$event.stopPropagation()">
+                                <button class="btn btn-editar" ng-click="editarRuta(ruta)">Editar</button>
+                                <button class="btn btn-eliminar" ng-click="eliminarRuta(ruta.id)">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="sin-datos" ng-show="rutas.length === 0 && ciudadSeleccionada">
+                    No hay rutas para esta ciudad.
+                </div>
+            </div>
+
+            <!-- ----- SECCIÓN PARADAS ----- -->
+            <div class="panel-seccion" ng-show="rutaSeleccionada">
+                <div class="panel-titulo verde">
+                    <span>&#128308; Paradas de la Ruta: {{ rutaSeleccionada.nombre }}</span>
+                    <button class="btn btn-agregar" ng-click="mostrarFormParada()">+ Agregar Parada</button>
+                </div>
+
+                <!-- Formulario agregar / editar parada -->
+                <div class="formulario" ng-show="formParadaVisible">
+                    <input class="input-campo" type="number" ng-model="formParada.orden"       placeholder="Orden" />
+                    <input class="input-campo" type="text"   ng-model="formParada.nombre"      placeholder="Nombre parada" />
+                    <input class="input-campo" type="number" ng-model="formParada.latitud"     placeholder="Latitud"  step="0.0001" />
+                    <input class="input-campo" type="number" ng-model="formParada.longitud"    placeholder="Longitud" step="0.0001" />
+                    <input class="input-campo" type="number" ng-model="formParada.tiempo"      placeholder="Tiempo (min)" />
+                    <input class="input-campo" type="text"   ng-model="formParada.descripcion" placeholder="Descripción corta" />
+                    <div class="formulario-botones">
+                        <button class="btn btn-guardar" ng-click="guardarParada()">Guardar</button>
+                        <button class="btn btn-cancelar" ng-click="cancelarFormParada()">✕</button>
+                    </div>
+                </div>
+
+                <!-- Tabla de paradas -->
+                <table class="tabla" ng-show="paradas.length > 0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Orden</th>
+                            <th>Parada</th>
+                            <th>Coordenadas (Lat, Long)</th>
+                            <th>Tiempo</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="parada in paradas | orderBy:'orden'">
+                            <td>{{ parada.id }}</td>
+                            <td>{{ parada.orden }}</td>
+                            <td><strong>{{ parada.nombre }}</strong></td>
+                            <td>({{ parada.latitud }}, {{ parada.longitud }})</td>
+                            <td>{{ parada.tiempo }} min</td>
+                            <td>{{ parada.descripcion | limitTo:30 }}{{ parada.descripcion.length > 30 ? '...' : '' }}</td>
+                            <td>
+                                <button class="btn btn-editar"   ng-click="editarParada(parada)">Editar</button>
+                                <button class="btn btn-eliminar" ng-click="eliminarParada(parada.id)">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="sin-datos" ng-show="paradas.length === 0 && rutaSeleccionada">
+                    No hay paradas para esta ruta.
+                </div>
+
+                <!-- MAPA -->
+                <div class="mapa-titulo" ng-show="paradas.length > 0">
+                    Mapa de la Ruta: {{ rutaSeleccionada.nombre }}
+                </div>
+                <div id="mapa" ng-show="paradas.length > 0"></div>
+            </div>
+
+        </div><!-- fin panel-derecho -->
+
+        <!-- Mensaje cuando no hay ciudad seleccionada -->
+        <div class="panel-derecho panel-bienvenida" ng-show="!ciudadSeleccionada">
+            <p>&#128205; Seleccione una ciudad de la lista para ver sus rutas turísticas.</p>
+        </div>
+
+    </div><!-- fin contenedor-principal -->
+
+    <!-- MENSAJES DE ERROR / ÉXITO -->
+    <div class="notificacion" ng-show="mensaje" ng-class="tipoMensaje">
+        {{ mensaje }}
+    </div>
+
+</body>
+</html>
